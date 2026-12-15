@@ -1,0 +1,387 @@
+<style>
+  .news-banner {
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(6, 22, 50, 0.95),
+        rgba(6, 22, 50, 0.65) 20%,
+        rgba(6, 22, 50, 0.1) 60%
+      ),
+      url("/images/news.webp") center / cover no-repeat #061632;
+    box-sizing: border-box;
+    color: #fff;
+    min-height: clamp(420px, 60.3vw, 1112px);
+    padding: clamp(40px, 4.5vw, 84px) 24px 40px;
+    text-align: center;
+  }
+
+  .news-banner__heading {
+    font-family: Garamond, "Times New Roman", serif;
+    font-size: clamp(32px, 2.8vw, 52px);
+    line-height: 1;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .news-banner__heading span {
+    display: block;
+  }
+
+  .news-container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(1180px, calc(100% - 48px)) minmax(0, 1fr);
+    margin: 55px auto 0;
+    padding-bottom: clamp(40px, 4vw, 70px);
+  }
+
+  .news-featured {
+    display: grid;
+    gap: 2px;
+    grid-column: 2;
+  }
+
+  .news-featured__article {
+    align-items: start;
+    background: #f8f8f8;
+    display: grid;
+    gap: 32px;
+    grid-template-columns: minmax(160px, 28%) 1fr;
+    padding: 16px 32px;
+  }
+
+  .news-featured__article img {
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+
+  .news-featured__article h2,
+  .news-more__article h3 {
+    font-family: Arial, sans-serif;
+    font-size: clamp(24px, 2.5vw, 42px);
+    line-height: 1.2;
+    margin: 0 0 24px;
+  }
+
+  .news-featured__article a {
+    color: #233d7d;
+    text-decoration: none;
+  }
+
+  .news-featured__article a:hover,
+  .news-more__article a:hover {
+    text-decoration: underline;
+  }
+
+  .news-container time {
+    color: #666;
+    font: 16px Arial, sans-serif;
+  }
+
+  .news-more {
+    grid-column: 2;
+    margin: 60px 5% 90px;
+    max-width: 800px;
+  }
+
+  .news-more > h2 {
+    color: #333;
+    font: bold 28px Arial, sans-serif;
+    margin: 0 0 40px;
+  }
+
+  .news-more__article {
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+  }
+
+  .news-more__article:last-child {
+    border: 0;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .news-more__article a {
+    color: #1672b9;
+    text-decoration: none;
+  }
+
+  .news-gallery {
+    grid-column: 1 / -1;
+    overflow: hidden;
+    text-align: center;
+    min-width: 0;
+  }
+
+  .news-gallery__track {
+    display: flex;
+    gap: 4vw;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 14.5%;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .news-gallery__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .news-gallery__track::before,
+  .news-gallery__track::after {
+    content: "";
+    flex: 0 0 10.5%;
+  }
+
+  .news-gallery__slide {
+    flex: 0 0 71%;
+    scroll-snap-align: center;
+  }
+
+  .news-gallery__slide img {
+    aspect-ratio: 956 / 630;
+    display: block;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .news-gallery__controls {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 24px 0;
+  }
+
+  .news-gallery__controls[hidden] {
+    display: none;
+  }
+
+  .news-gallery__dot {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    height: 44px;
+    padding: 16px;
+    width: 44px;
+  }
+
+  .news-gallery__dot::after {
+    background: #888;
+    border-radius: 50%;
+    content: "";
+    display: block;
+    height: 12px;
+    width: 12px;
+  }
+
+  .news-gallery__dot[aria-current="true"]::after {
+    background: #10244c;
+  }
+
+  .news-gallery__link {
+    background: #eee;
+    border: 3px solid #10244c;
+    border-radius: 20px;
+    color: #10244c;
+    display: inline-block;
+    font: bold clamp(28px, 3vw, 46px) Garamond, "Times New Roman", serif;
+    line-height: 1.2;
+    padding: 12px 70px;
+    text-decoration: none;
+  }
+
+  .news-gallery__link:hover {
+    background: #ddd;
+  }
+
+  .news-container a:focus-visible,
+  .news-container button:focus-visible,
+  .news-gallery__track:focus-visible {
+    outline: 3px solid #1672b9;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 600px) {
+    .news-featured__article {
+      gap: 16px;
+      grid-template-columns: 1fr;
+      padding: 20px;
+    }
+
+    .news-featured__article img {
+      max-width: 300px;
+    }
+
+    .news-more {
+      margin: 48px 0 60px;
+    }
+
+    .news-gallery__slide {
+      flex-basis: 85%;
+    }
+
+    .news-gallery__track::before,
+    .news-gallery__track::after {
+      flex-basis: 3.5%;
+    }
+
+    .news-gallery__link {
+      padding: 12px 36px;
+    }
+  }
+</style>
+
+<section class="news-banner" aria-labelledby="news-banner-heading">
+  <h2 class="news-banner__heading" id="news-banner-heading">
+    News shaping California
+  </h2>
+</section>
+
+<div class="news-container">
+  <div class="news-featured">
+    {% for item in range(0, 3) %}
+    <article class="news-featured__article">
+      <img
+        src="/images/news-invasive-species.png"
+        alt=""
+        width="400"
+        height="250" />
+      <div>
+        <h2>
+          <a
+            href="https://www.gov.ca.gov/2026/12/04/icymi-governor-newsom-announces-funding-to-fight-invasive-species/">
+            ICYMI: Governor Newsom announces funding to fight invasive species
+          </a>
+        </h2>
+        <time datetime="2026-12-04">Dec 4, 2026</time>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+
+  <section class="news-more" aria-labelledby="more-news-heading">
+    <h2 id="more-news-heading">More News</h2>
+    <article class="news-more__article">
+      <h3>
+        <a
+          href="https://www.gov.ca.gov/2026/12/04/california-deepens-its-climate-cooperation-with-mexico-through-two-new-partnerships/">
+          California deepens its climate cooperation with Mexico through two new
+          partnerships
+        </a>
+      </h3>
+      <time datetime="2026-12-04">Dec 4, 2026</time>
+    </article>
+    <article class="news-more__article">
+      <h3>
+        <a
+          href="https://www.gov.ca.gov/2026/12/04/governor-newsom-issues-statement-on-senate-republicans-vote-to-poison-the-air-of-california-port-communities/">
+          Governor Newsom issues statement on Senate Republicans&rsquo; vote to
+          poison the air of California port communities
+        </a>
+      </h3>
+      <time datetime="2026-12-04">Dec 4, 2026</time>
+    </article>
+  </section>
+
+  <section class="news-gallery" aria-label="Photo gallery">
+    <div class="news-gallery__track" tabindex="0" aria-label="Gallery photos">
+      <div class="news-gallery__slide">
+        <img
+          src="/images/gallery-1.webp"
+          alt="Governor Newsom greeting people in the legislative chamber"
+          width="956"
+          height="630" />
+      </div>
+      <div class="news-gallery__slide">
+        <img
+          src="/images/gallery-2.webp"
+          alt="Governor Newsom speaking to reporters"
+          width="956"
+          height="630"
+          loading="lazy" />
+      </div>
+      <div class="news-gallery__slide">
+        <img
+          src="/images/gallery-3.webp"
+          alt="Governor Newsom speaking at a podium about holding big oil accountable"
+          width="956"
+          height="630"
+          loading="lazy" />
+      </div>
+      <div class="news-gallery__slide">
+        <img
+          src="/images/gallery-4.webp"
+          alt="First Partner Jennifer Siebel Newsom speaking at a Real Food for Kids event"
+          width="956"
+          height="630"
+          loading="lazy" />
+      </div>
+      <div class="news-gallery__slide">
+        <img
+          src="/images/gallery-5.webp"
+          alt="Governor Newsom speaking about jobs and holding a Kern County regional plan"
+          width="956"
+          height="630"
+          loading="lazy" />
+      </div>
+    </div>
+    <div
+      class="news-gallery__controls"
+      aria-label="Choose a photo"
+      hidden></div>
+    <a
+      class="news-gallery__link"
+      href="/images/gallery-1.webp"
+      aria-label="View current photo in full size"
+      >Photo Gallery</a
+    >
+  </section>
+</div>
+
+<script>
+  (() => {
+    const gallery = document.currentScript.previousElementSibling.querySelector(".news-gallery");
+    const track = gallery.querySelector(".news-gallery__track");
+    const slides = Array.from(track.querySelectorAll(".news-gallery__slide"));
+    const controls = gallery.querySelector(".news-gallery__controls");
+    const galleryLink = gallery.querySelector(".news-gallery__link");
+
+    function showSlide(slide) {
+      track.scrollTo({ left: slide.offsetLeft - track.offsetLeft - (track.clientWidth - slide.clientWidth) / 2, behavior: "auto" });
+    }
+
+    const dots = slides.map((slide, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "news-gallery__dot";
+      button.setAttribute("aria-label", `Show photo ${index + 1} of ${slides.length}`);
+      button.addEventListener("click", () => showSlide(slide));
+      controls.appendChild(button);
+      return button;
+    });
+
+    function updateGallery() {
+      const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+      const index = slides.reduce((closest, slide, i) => {
+        const slideCenter = slide.getBoundingClientRect().left + slide.clientWidth / 2;
+        const closestSlide = slides[closest];
+        const closestCenter = closestSlide.getBoundingClientRect().left + closestSlide.clientWidth / 2;
+        return Math.abs(slideCenter - center) < Math.abs(closestCenter - center) ? i : closest;
+      }, 0);
+      dots.forEach((dot, i) => {
+        if (i === index) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+      galleryLink.href = slides[index].querySelector("img").getAttribute("src");
+    }
+
+    controls.hidden = false;
+    track.addEventListener("scroll", updateGallery, { passive: true });
+    window.addEventListener("resize", updateGallery);
+    showSlide(slides[1]);
+    updateGallery();
+  })();
+</script>
