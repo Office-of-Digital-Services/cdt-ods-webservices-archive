@@ -139,6 +139,10 @@
     scroll-snap-align: center;
   }
 
+  .news-gallery__slide--adjacent {
+    cursor: pointer;
+  }
+
   .news-gallery__slide img {
     aspect-ratio: 956 / 630;
     display: block;
@@ -359,6 +363,9 @@
       button.className = "news-gallery__dot";
       button.setAttribute("aria-label", `Show photo ${index + 1} of ${slides.length}`);
       button.addEventListener("click", () => showSlide(slide));
+      slide.addEventListener("click", () => {
+        if (slide.classList.contains("news-gallery__slide--adjacent")) showSlide(slide);
+      });
       controls.appendChild(button);
       return button;
     });
@@ -374,6 +381,7 @@
       dots.forEach((dot, i) => {
         if (i === index) dot.setAttribute("aria-current", "true");
         else dot.removeAttribute("aria-current");
+        slides[i].classList.toggle("news-gallery__slide--adjacent", Math.abs(i - index) === 1);
       });
       galleryLink.href = slides[index].querySelector("img").getAttribute("src");
     }
