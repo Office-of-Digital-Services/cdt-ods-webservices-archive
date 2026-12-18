@@ -63,6 +63,12 @@ should not be edited directly or committed.
 - Add images to `src/images/` and reference them with paths such as
   `<img src="/images/example.png" alt="Description" />`. Use template includes
   for inline SVG markup, not binary image files.
+- To add gallery photos, place them directly in `src/images/web-ready/` and run
+  `npm run gallery`. Enter an alt description for each new image. The command
+  supports JPEG, PNG, WebP, GIF, and AVIF files. It preserves existing entries
+  and does not remove entries for deleted files; review
+  `pages/_data/galleryPhotos.json` when removing or renaming photos. Run
+  `npm run build` to generate the updated site.
 - Keep navigation, archive links, and sitemap content consistent when adding or
   removing pages. Do not delete shared includes while layouts still reference them.
 
