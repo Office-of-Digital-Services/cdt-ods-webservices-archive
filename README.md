@@ -69,6 +69,17 @@ should not be edited directly or committed.
   and does not remove entries for deleted files; review
   `pages/_data/galleryPhotos.json` when removing or renaming photos. Run
   `npm run build` to generate the updated site.
+- To convert registered gallery JPEG/PNG photos, run `npm run gallery:webp`.
+  This uses Sharp with quality 50, effort 6, alphaQuality 50, lossless,
+  nearLossless and smartSubsample disabled, and force enabled, matching the
+  Gov.ca.gov flat archive. EXIF orientation is applied without resizing.
+  Smaller, decoded WebPs use collision-safe names such as `photo.jpg.webp`;
+  gallery filenames are updated while descriptions and order are preserved.
+  Existing WebPs are not recompressed or overwritten with different bytes.
+  Originals are retained: build and test the gallery, lightbox and downloads,
+  then remove only converted originals with no remaining references.
+  Remove those originals before running `npm run gallery` again, or they will
+  be offered as new photos. Animated images are rejected.
 - Keep navigation, archive links, and sitemap content consistent when adding or
   removing pages. Do not delete shared includes while layouts still reference them.
 

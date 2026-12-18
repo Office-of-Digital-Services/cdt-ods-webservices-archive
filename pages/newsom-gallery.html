@@ -552,14 +552,11 @@ permalink: /newsom-gallery.html
               img.src = src;
 
               try {
-                  const response = await fetch(src, { method: 'HEAD' });
+                  const response = await fetch(src);
                   if (!response.ok) throw new Error(`HTTP ${response.status}`);
-                  const length = response.headers.get('Content-Length');
-                  if (!length || !/^\d+$/.test(length) || !Number.isSafeInteger(Number(length))) {
-                      throw new Error('Content-Length is unavailable or invalid');
-                  }
+                  const size = (await response.blob()).size;
                   if (request === imageInfoRequest) {
-                      sizeInfo.textContent = `Size: ${formatFileSize(Number(length))}`;
+                      sizeInfo.textContent = `Size: ${formatFileSize(size)}`;
                   }
               } catch (error) {
                   if (request === imageInfoRequest) {
