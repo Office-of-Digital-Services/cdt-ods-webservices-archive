@@ -4,7 +4,8 @@
   "description": "Governor Websites Archive",
   "scripts": {
     "start": "npx @11ty/eleventy --serve",
-    "build": "npx @11ty/eleventy"
+    "build": "npx @11ty/eleventy",
+    "gallery": "node gallery.mjs"
   },
   "keywords": [],
   "author": "",
