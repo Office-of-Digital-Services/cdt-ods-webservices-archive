@@ -5,7 +5,8 @@
   "scripts": {
     "start": "npx @11ty/eleventy --serve",
     "build": "npx @11ty/eleventy",
-    "gallery": "node gallery.mjs"
+    "gallery": "node gallery.mjs",
+    "gallery:webp": "node gallery-webp.mjs"
   },
   "keywords": [],
   "author": "",
@@ -14,7 +15,8 @@
     "eslint": "^9.39.2",
     "eslint-plugin-jsdoc": "^50.6.8",
     "lightningcss": "^1.32.0",
-    "prettier": "^3.5.3"
+    "prettier": "^3.5.3",
+    "sharp": "^0.34.5"
   },
   "dependencies": {
     "@11ty/eleventy": "^3.1.2",
