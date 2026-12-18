@@ -345,8 +345,8 @@
       hidden></div>
     <a
       class="news-gallery__link"
-      href="/images/gallery-1.webp"
-      aria-label="View current photo in full size"
+      href="/newsom-gallery.html"
+      aria-label="View photo gallery"
       >Photo Gallery</a
     >
   </section>
@@ -358,7 +358,6 @@
     const track = gallery.querySelector(".news-gallery__track");
     const slides = Array.from(track.querySelectorAll(".news-gallery__slide"));
     const controls = gallery.querySelector(".news-gallery__controls");
-    const galleryLink = gallery.querySelector(".news-gallery__link");
 
     function showSlide(slide) {
       track.scrollTo({ left: slide.offsetLeft - track.offsetLeft - (track.clientWidth - slide.clientWidth) / 2, behavior: "auto" });
@@ -390,7 +389,6 @@
         else dot.removeAttribute("aria-current");
         slides[i].classList.toggle("news-gallery__slide--adjacent", Math.abs(i - index) === 1);
       });
-      galleryLink.href = slides[index].querySelector("img").getAttribute("src");
     }
 
     controls.hidden = false;
