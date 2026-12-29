@@ -1,0 +1,218 @@
+<style>
+  .news-gallery {
+    grid-column: 1 / -1;
+    overflow: hidden;
+    text-align: center;
+    min-width: 0;
+  }
+
+  .news-gallery__track {
+    display: flex;
+    gap: 4vw;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 14.5%;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .news-gallery__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .news-gallery__track::before,
+  .news-gallery__track::after {
+    content: "";
+    flex: 0 0 10.5%;
+  }
+
+  .news-gallery__slide {
+    flex: 0 0 71%;
+    scroll-snap-align: center;
+  }
+
+  .news-gallery__slide--adjacent {
+    cursor: pointer;
+  }
+
+  .news-gallery__slide img {
+    aspect-ratio: 956 / 630;
+    display: block;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .news-gallery__controls {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin: 24px 0;
+  }
+
+  .news-gallery__controls[hidden] {
+    display: none;
+  }
+
+  .news-gallery__dot {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    height: 44px;
+    padding: 16px;
+    width: 44px;
+  }
+
+  .news-gallery__dot::after {
+    background: #888;
+    border-radius: 50%;
+    content: "";
+    display: block;
+    height: 12px;
+    width: 12px;
+  }
+
+  .news-gallery__dot[aria-current="true"]::after {
+    background: #10244c;
+  }
+
+  .news-gallery__link {
+    background: #eee;
+    border: 3px solid #10244c;
+    border-radius: 20px;
+    color: #10244c;
+    display: inline-block;
+    font: bold clamp(28px, 3vw, 46px) Garamond, "Times New Roman", serif;
+    line-height: 1.2;
+    padding: 12px 70px;
+    text-decoration: none;
+  }
+
+  .news-gallery__link:hover {
+    background: #ddd;
+  }
+
+  .news-gallery a:focus-visible,
+  .news-gallery button:focus-visible,
+  .news-gallery__track:focus-visible {
+    outline: 3px solid #1672b9;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 600px) {
+    .news-gallery__slide {
+      flex-basis: 85%;
+    }
+
+    .news-gallery__track::before,
+    .news-gallery__track::after {
+      flex-basis: 3.5%;
+    }
+
+    .news-gallery__link {
+      padding: 12px 36px;
+    }
+  }
+</style>
+
+<section class="news-gallery" aria-label="Photo gallery">
+  <div class="news-gallery__track" tabindex="0" aria-label="Gallery photos">
+    <div class="news-gallery__slide">
+      <img
+        src="/images/gallery-1.webp"
+        alt="Governor Newsom greeting people in the legislative chamber"
+        width="956"
+        height="630" />
+    </div>
+    <div class="news-gallery__slide">
+      <img
+        src="/images/gallery-2.webp"
+        alt="Governor Newsom speaking to reporters"
+        width="956"
+        height="630"
+        loading="lazy" />
+    </div>
+    <div class="news-gallery__slide">
+      <img
+        src="/images/gallery-3.webp"
+        alt="Governor Newsom speaking at a podium about holding big oil accountable"
+        width="956"
+        height="630"
+        loading="lazy" />
+    </div>
+    <div class="news-gallery__slide">
+      <img
+        src="/images/gallery-4.webp"
+        alt="First Partner Jennifer Siebel Newsom speaking at a Real Food for Kids event"
+        width="956"
+        height="630"
+        loading="lazy" />
+    </div>
+    <div class="news-gallery__slide">
+      <img
+        src="/images/gallery-5.webp"
+        alt="Governor Newsom speaking about jobs and holding a Kern County regional plan"
+        width="956"
+        height="630"
+        loading="lazy" />
+    </div>
+  </div>
+  <div
+    class="news-gallery__controls"
+    aria-label="Choose a photo"
+    hidden></div>
+  <a
+    class="news-gallery__link"
+    href="/newsom-gallery.html"
+    aria-label="View photo gallery"
+    >Photo Gallery</a
+  >
+</section>
+
+<script>
+  (() => {
+    const gallery = document.currentScript.previousElementSibling;
+    const track = gallery.querySelector(".news-gallery__track");
+    const slides = Array.from(track.querySelectorAll(".news-gallery__slide"));
+    const controls = gallery.querySelector(".news-gallery__controls");
+
+    function showSlide(slide) {
+      track.scrollTo({ left: slide.offsetLeft - track.offsetLeft - (track.clientWidth - slide.clientWidth) / 2, behavior: "auto" });
+    }
+
+    const dots = slides.map((slide, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "news-gallery__dot";
+      button.setAttribute("aria-label", `Show photo ${index + 1} of ${slides.length}`);
+      button.addEventListener("click", () => showSlide(slide));
+      slide.addEventListener("click", () => {
+        if (slide.classList.contains("news-gallery__slide--adjacent")) showSlide(slide);
+      });
+      controls.appendChild(button);
+      return button;
+    });
+
+    function updateGallery() {
+      const center = track.getBoundingClientRect().left + track.clientWidth / 2;
+      const index = slides.reduce((closest, slide, i) => {
+        const slideCenter = slide.getBoundingClientRect().left + slide.clientWidth / 2;
+        const closestSlide = slides[closest];
+        const closestCenter = closestSlide.getBoundingClientRect().left + closestSlide.clientWidth / 2;
+        return Math.abs(slideCenter - center) < Math.abs(closestCenter - center) ? i : closest;
+      }, 0);
+      dots.forEach((dot, i) => {
+        if (i === index) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+        slides[i].classList.toggle("news-gallery__slide--adjacent", Math.abs(i - index) === 1);
+      });
+    }
+
+    controls.hidden = false;
+    track.addEventListener("scroll", updateGallery, { passive: true });
+    window.addEventListener("resize", updateGallery);
+    showSlide(slides[1]);
+    updateGallery();
+  })();
+</script>
